@@ -1,0 +1,102 @@
+@import 'katex/dist/katex.min.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* PASTEL LIGHT THEME */
+    --background: 210 50% 98%;
+    /* Very pale blueish white */
+    --foreground: 222 47% 25%;
+    /* Soft navy for text, not harsh black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 25%;
+
+    /* Pastel Accents */
+    --primary: 217 91% 60%;
+    /* Soft Blue */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 160 84% 39%;
+    /* Soft Mint/Teal */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 25% 45%;
+    /* Softer gray */
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222 47% 25%;
+
+    --border: 214 32% 91%;
+  }
+
+  .dark {
+    /* PASTEL DARK THEME */
+    --background: 222 47% 11%;
+    /* Deep calm navy */
+    --foreground: 210 40% 98%;
+    /* Soft white */
+
+    --card: 217 33% 17%;
+    /* Slightly lighter navy */
+    --card-foreground: 210 40% 98%;
+
+    --primary: 217 91% 70%;
+    /* Lighter Pastel Blue for contrast */
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 160 60% 55%;
+    /* Pastel Mint */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --border: 217 33% 25%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+    cursor: none;
+    /* Hide default cursor for custom one */
+  }
+}
+
+/* Custom Cursor Container */
+#cursor-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* KaTeX updates */
+.katex {
+  font-size: 1.1em !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
